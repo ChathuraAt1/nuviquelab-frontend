@@ -11,10 +11,15 @@ import { FAQ } from './components/FAQ';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { LegalDocType, LegalModal } from './components/ui/LegalModal';
+import { ProductPage } from './components/ProductPage';
 
 export default function App() {
   const [selectedPlanSubject, setSelectedPlanSubject] = useState('');
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+
+  if (window.location.pathname.replace(/\/$/, '') === '/product') {
+    return <ProductPage />;
+  }
 
   const scrollToSection = useCallback((sectionId: string) => {
     const target = document.getElementById(sectionId);

@@ -160,17 +160,13 @@ export const Hero: React.FC<HeroProps> = ({
             className="mt-9 flex w-full sm:w-auto sm:inline-flex flex-col sm:flex-row items-center gap-3 rounded-3xl sm:rounded-full border border-white/12 bg-[#100719]/85 p-2 backdrop-blur-md"
           >
             <GradientButton
-              href="#features"
-              onClick={(e) => {
-                e.preventDefault();
-                onExplorePlatform();
-              }}
+              href="/product"
               variant="primary"
               size="md"
               showArrow={false}
               className="w-full sm:w-auto"
             >
-              Explore Platform
+              Explore NuviqGen
             </GradientButton>
 
             <GradientButton

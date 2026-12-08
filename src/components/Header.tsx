@@ -6,9 +6,10 @@ import { BrandLogo } from './ui/BrandLogo';
 
 interface HeaderProps {
   onNavigate: (sectionId: string) => void;
+  isProductPage?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({ onNavigate, isProductPage = false }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>('home');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -51,6 +52,10 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
   }, [mobileMenuOpen]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLElement>, id: string) => {
+    if (isProductPage) {
+      setMobileMenuOpen(false);
+      return;
+    }
     e.preventDefault();
     setMobileMenuOpen(false);
     setActiveSection(id);
@@ -72,7 +77,17 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
         }`}
       >
         <div className="flex h-13 sm:h-14 items-center justify-between gap-4 lg:gap-6 px-4 sm:px-5">
-          <BrandLogo size="sm" onClick={(e) => handleLinkClick(e, 'home')} />
+          <BrandLogo
+            size="sm"
+            onClick={(e) => {
+              if (isProductPage) {
+                e.preventDefault();
+                window.location.href = '/';
+                return;
+              }
+              handleLinkClick(e, 'home');
+            }}
+          />
 
           {/* Desktop Navigation */}
           <nav
@@ -86,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
               return (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={isProductPage ? (item.id === 'home' ? '/' : `/#${item.id}`) : item.href}
                   onClick={(e) => handleLinkClick(e, item.id)}
                   onMouseEnter={() => setHoveredId(item.id)}
                   className={`relative px-4 py-1.5 text-[13px] font-medium font-[family-name:var(--font-display)] whitespace-nowrap shrink-0 transition-colors duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C084FC] ${
@@ -116,8 +131,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
           {/* Right CTA & Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href="#contact"
-              onClick={(e) => handleLinkClick(e, 'contact')}
+              href="/product"
               className="uiverse-cta-btn hidden sm:inline-block text-[13px] whitespace-nowrap shrink-0 focus-visible:ring-2 focus-visible:ring-[#C084FC]"
             >
               <div className="uiverse-cta-wrapper">
@@ -176,7 +190,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
                 return (
                   <a
                     key={item.id}
-                    href={item.href}
+                    href={isProductPage ? (item.id === 'home' ? '/' : `/#${item.id}`) : item.href}
                     onClick={(e) => handleLinkClick(e, item.id)}
                     className={`flex min-h-[44px] items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium font-[family-name:var(--font-display)] transition-all duration-200 ${
                       isActive
@@ -193,8 +207,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
               })}
               <div className="pt-3 mt-1.5 border-t border-white/10">
                 <a
-                  href="#contact"
-                  onClick={(e) => handleLinkClick(e, 'contact')}
+                  href="/product"
                   className="uiverse-cta-btn block w-full text-sm focus-visible:ring-2 focus-visible:ring-[#C084FC]"
                 >
                   <div className="uiverse-cta-wrapper flex min-h-[44px] items-center justify-center">
